@@ -1,0 +1,30 @@
+using PlatformService.Models;
+
+namespace PlatformService.Data;
+
+public class PlatformRepo(AppDbContext context) : IPlatformRepo
+{
+    private readonly AppDbContext _context = context;
+
+    public void CreatePlatfrom(Platform plat)
+    {
+        ArgumentNullException.ThrowIfNull(plat);
+
+        _context.Platforms.Add(plat);
+    }
+
+    public IEnumerable<Platform> GetAllPlatforms()
+    {
+        return [.. _context.Platforms];
+    }
+
+    public Platform GetPlatformById(int id)
+    {
+        return _context.Platforms.FirstOrDefault(p => p.Id == id);
+    }
+
+    public bool SaveChanges()
+    {
+        return _context.SaveChanges() >= 0;
+    }
+}

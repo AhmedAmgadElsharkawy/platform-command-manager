@@ -1,0 +1,38 @@
+using PlatformService.Models;
+
+namespace PlatformService.Data;
+
+public static class PrepDb
+{
+    public static void PrepPopulation(IApplicationBuilder app)
+    {
+        // scope is required to use the scoped services (scopes are part of the
+        // .NET Dependency Injection (DI) system)
+        // because this class is static not related to incoming request 
+        // scope that created and disposed automatically by the ASP.Net Core 
+        // using here guarantees scope disposal after finishing
+        using (var serviceScope = app.ApplicationServices.CreateScope())
+        {
+            SeedData(serviceScope.ServiceProvider.GetService<AppDbContext>());
+        }
+    }
+
+    private static void SeedData(AppDbContext context)
+    {
+        if (!context.Platforms.Any())
+        {
+            Console.WriteLine("===> Seeding Data....");
+
+            context.Platforms.AddRange(
+                new Platform() { Name = "Dot Net", Publisher = "Microsoft", Cost = "Free" },
+                new Platform() { Name = "SQL Server Express", Publisher = "Microsoft", Cost = "Free" },
+                new Platform() { Name = "Kubernetes", Publisher = "Cloud Native Computing Foundation", Cost = "Free" }
+            );
+            context.SaveChanges();
+        }
+        else
+        {
+            Console.WriteLine("===> Seeding failed: Data already exists.");
+        }
+    }
+}
