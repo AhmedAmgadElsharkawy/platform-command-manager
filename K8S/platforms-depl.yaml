@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: platforms-depl
+
+# spec -> what run inside each depl
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: platformservice
+  template:
+    metadata:
+      labels:
+        app: platformservice
+
+    # spec -> what run inside each pod
+    spec:
+      containers:
+        - name: platformservice
+          image: ahmedamgad/platformservice:latest
+          imagePullPolicy: IfNotPresent
