@@ -14,4 +14,5 @@ RUN dotnet publish -c release -o out
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 COPY --from=build-env /app/out .
+ENV ASPNETCORE_HTTP_PORTS=5035
 ENTRYPOINT [ "dotnet", "PlatformService.dll" ]
