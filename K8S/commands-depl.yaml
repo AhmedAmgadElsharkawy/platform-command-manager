@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: commands-depl
+
+# spec -> what run inside each depl
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: commandservice
+  template:
+    metadata:
+      labels:
+        app: commandservice
+
+    # spec -> what run inside each pod
+    spec:
+      containers:
+        - name: commandservice
+          image: ahmedamgad/commandservice:latest
+          imagePullPolicy: IfNotPresent
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: commands-clusterip-srv
+spec:
+  type: ClusterIP
+  selector:
+    app: commandservice
+  ports:
+  - name: commandservice
+    protocol: TCP
+    port: 5059
+    targetPort: 5059
+
