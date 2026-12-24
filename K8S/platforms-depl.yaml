@@ -5,7 +5,7 @@ metadata:
 
 # spec -> what run inside each depl
 spec:
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       app: platformservice
@@ -33,6 +33,9 @@ spec:
   ports:
   - name: platformservice
     protocol: TCP
-    port: 5035
-    targetPort: 5035
-
+    port: 80
+    targetPort: 80
+  - name: plafromgrpc
+    protocol: TCP
+    port: 666
+    targetPort: 666

@@ -17,11 +17,11 @@ spec:
               service:
                 name: platforms-clusterip-srv
                 port:
-                  number: 5035
+                  number: 80
           - path: /api/c/platforms
             pathType: Prefix
             backend:
               service:
                 name: commands-clusterip-srv
                 port:
-                  number: 5059
+                  number: 80
